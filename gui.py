@@ -9,8 +9,7 @@ from algorithm import (
     genre_playlist,
     create_playlist,
     get_user_playlists,
-    allowed_genres
-)
+    allowed_genres)
 
 sp = None
 playlists = []
@@ -268,6 +267,7 @@ def reset_options(
         new_shuffle_button.destroy()
         status_label.pack_forget()
         status_label.pack(pady=10)
+        load_playlists()
     if progress_bar:
         progress_bar.pack_forget()
 
