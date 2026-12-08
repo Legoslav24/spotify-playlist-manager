@@ -134,7 +134,8 @@ def start_shuffle(
     name_playlist,
     proceed_button,
     shuffle_button,
-    progress_bar
+    progress_bar,
+    end_program
     ):
 
     selected_index = playlist_combo.current()
@@ -225,14 +226,6 @@ def start_shuffle(
     )
     new_shuffle_button.pack(pady=10)
 
-    end_program = ttk.Button(
-        frame,
-        style="My.TButton",
-        text="Ukončit program",
-        command=root.destroy
-    )
-    end_program.pack(pady=10)
-
 def reset_options(
         status_label=None,
         genre_combo=None,
@@ -259,8 +252,6 @@ def reset_options(
         shuffle_option_genre.destroy()
     if shuffle_button:
         shuffle_button.destroy()
-    if end_program:
-        end_program.destroy()
     if open_playlist_button:
         open_playlist_button.destroy()
     if new_shuffle_button:
@@ -285,7 +276,8 @@ def reset_options(
         playlist_combo=playlist_combo,
         name_playlist_label=name_playlist_label,
         name_playlist=name_playlist,
-        proceed_button=proceed_button
+        proceed_button=proceed_button,
+        end_program=end_program
     ))
     
     proceed_button.pack(pady=10)
@@ -296,7 +288,8 @@ def show_options(
         playlist_combo=None,
         name_playlist_label=None,
         name_playlist=None,
-        proceed_button=None
+        proceed_button=None,
+        end_program=None
         ):
     
     if not playlist_combo.get():
@@ -375,7 +368,8 @@ def show_options(
                     name_playlist=name_playlist,
                     proceed_button=proceed_button,
                     shuffle_button=shuffle_button,
-                    progress_bar=progress_bar
+                    progress_bar=progress_bar,
+                    end_program=end_program
                 )
             )
             shuffle_button.pack()
@@ -383,7 +377,8 @@ def show_options(
             proceed_button.config(text="Zpět", command=lambda: reset_options(shuffle_option_artist=shuffle_option_artist,
                                                                              shuffle_option_language=shuffle_option_language,
                                                                              shuffle_option_genre=shuffle_option_genre,
-                                                                             shuffle_button=shuffle_button)
+                                                                             shuffle_button=shuffle_button,
+                                                                             end_program=end_program)
                                                                              )
         
 root = tk.Tk()
@@ -496,9 +491,18 @@ proceed_button = ttk.Button(
                                  playlist_combo=playlist_combo,
                                  name_playlist_label=name_playlist_label,
                                  name_playlist=name_playlist,
-                                 proceed_button=proceed_button
+                                 proceed_button=proceed_button,
+                                 end_program=end_program
                                 )
 )
 proceed_button.pack(pady=10)
+
+end_program = ttk.Button(
+    frame,
+    style="My.TButton",
+    text="Ukončit program",
+    command=root.destroy
+)
+end_program.pack(pady=10, side="bottom")
 
 root.mainloop()
