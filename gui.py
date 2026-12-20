@@ -69,10 +69,17 @@ def create_genre_playlist(genre_entry,
                     proceed_button,
                     progress_bar,
                     end_program):
+    
     selected_index = playlist_combo.current()
     
     if selected_index == -1:
         status_label.config(text="Nejdřív vyber playlist.")
+        return
+
+    selected_genre = genre_entry.current()
+    
+    if selected_genre == -1:
+        status_label.config(text="Nejdřív vyber žánr.")
         return
     
     selected_playlist = playlists[selected_index]
@@ -369,8 +376,10 @@ def show_options(
             )
             create_genre_playlist_button.pack(pady=10)
 
-            proceed_button.config(text="Zpět", command=lambda: reset_options(genre_combo,
-                                                                             create_genre_playlist_button))
+            proceed_button.config(text="Zpět", command=lambda: reset_options(genre_combo=genre_combo,
+                                                                             create_genre_playlist_button=create_genre_playlist_button,
+                                                                             end_program=end_program)
+                                                                             )
 
         elif new_playlist_options.get() == "Smart Shuffle":
             shuffle_option_artist = ttk.Checkbutton(
