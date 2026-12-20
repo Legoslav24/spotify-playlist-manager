@@ -58,7 +58,18 @@ def update_progress(current, total, progress_bar):
 
     root.update_idletasks()
 
-def create_genre_playlist(genre_entry, allowed_genres, name_playlist, genre_combo, create_genre_playlist_button):
+def create_genre_playlist(genre_entry,
+                          allowed_genres,
+                          load_button,
+                          playlist_label,
+                          playlist_combo,
+                          name_playlist,
+                          name_playlist_label,
+                          genre_combo,
+                          create_genre_playlist_button,
+                          shuffle_button,
+                          progress_bar,
+                          end_program):
     selected_index = playlist_combo.current()
     
     if selected_index == -1:
@@ -82,6 +93,15 @@ def create_genre_playlist(genre_entry, allowed_genres, name_playlist, genre_comb
         text=f"Načteno {len(tracks)} skladeb. Spouštím shuffle..."
     )
     status_label.lift()
+
+    shuffle_button.pack_forget()
+    load_button.pack_forget()
+    playlist_label.pack_forget()
+    playlist_combo.pack_forget()
+    name_playlist_label.pack_forget()
+    name_playlist.pack_forget()
+    create_genre_playlist_button.pack_forget()
+
     root.update()
     
     tracks = genre_playlist(tracks, genre_entry.get(), allowed_genres)
@@ -321,9 +341,16 @@ def show_options(
                 command=lambda: create_genre_playlist(
                     genre_entry=genre_combo,
                     allowed_genres=allowed_genres_shortened,
+                    load_button=load_button,
+                    playlist_label=playlist_label,
+                    playlist_combo=playlist_combo,
+                    name_playlist_label=name_playlist_label,
                     name_playlist=name_playlist,
                     genre_combo=genre_combo,
-                    create_genre_playlist_button=create_genre_playlist_button
+                    create_genre_playlist_button=create_genre_playlist_button,
+                    shuffle_button=shuffle_button,
+                    progress_bar=progress_bar,
+                    end_program=end_program
                 )
             )
             create_genre_playlist_button.pack(pady=10)
