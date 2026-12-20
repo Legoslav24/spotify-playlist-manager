@@ -688,11 +688,26 @@ def smart_shuffle(
 
     return result
 
-def genre_playlist(tracks, genre, allowed_genres):
-    tracks = [track for track in tracks if get_genre(track) in allowed_genres[genre]]
-    return tracks
+def genre_playlist(tracks, genre, allowed_genres, progress_callback, root):
+    track_count = 0
+    total_tracks = len(tracks)
 
-def create_playlist(sp, tracks, name="Smart Shuffle Test"):
+    chosen_tracks = []
+
+    for track in tracks:
+        if any(genre in get_genre(track) for genre in allowed_genres):
+            chosen_tracks.append(track)
+            track_count += 1
+
+    if progress_callback:
+        progress_callback(
+            track_count,
+            total_tracks
+            )
+
+    return chosen_tracks
+
+def create_playlist(sp, tracks, name):
     playlist = sp.current_user_playlist_create(
         name=name,
         public=False,
